@@ -1,61 +1,65 @@
 # MA-TCL: Explicit Temporal Contact Modeling for Violence Detection in Surveillance Video
 
-Code accompanying the article *Explicit Temporal Contact Modeling for Violence Detection in Surveillance Video* (M. Lashin, O. Zahra, A. T. Elgammal, IEEE Access).
+Code, protocols, predictions, and ratings for the article *Explicit Temporal Contact Modeling for Violence Detection in Surveillance Video* (M. Lashin, O. Zahra, A. T. Elgammal), revised version prepared for IEEE Access.
 
-MA-TCL combines a VideoMAE appearance stream with a 16-dimensional Temporal Contact Length (TCL) descriptor computed from frame-level proximity and motion scores. A risk gate predicted from the TCL embedding modulates the appearance embedding before classification.
+Temporal Contact Length (TCL) describes three factors together: how close two people are, how fast they move, and for how long both conditions hold. MA-TCL uses TCL in two ways: fused into a VideoMAE network, and as a separate check on the decisions of a video network that does not use it. Fusion does not significantly change accuracy. The contribution is interpretability.
 
-## Requirements
+## Contents
+
+| Folder | Content |
+|---|---|
+| `protocols/` | Evaluation protocols, written before the corresponding runs or analyses, unchanged. In them, "round 1" is Protocol A and the SC-Fight-300 cross-validation of the article; "round 2" is Protocols B and C; "paper" or "orig" is the image-structure proxy of the first version; "contact" is the person-based descriptor. |
+| `experiments/` | Feature extraction, training, and paired statistics |
+| `analysis/` | Scripts that reproduce the tables and figures from the stored data; no GPU is needed |
+| `analysis_data/` | Frame scores and descriptors of all clips, and the ratings of the 150 frames (`r1`, `r2`; code 1 = at least two people touching or within arm's reach) |
+| `predictions/` | Predicted probabilities of all 200 trained networks: `runs.npz` (Protocol A, SC-Fight-300) and `runs2.npz` (Protocols B and C). Arrays are named `<network>/<quantity>`, and clip numbers refer to the rows of `analysis_data/clips.npz` |
+| `results/` | Result files written by the experiment scripts |
+| `figures/` | Figures drawn by the analysis scripts |
+| `first_version/` | Code and logs of the first version of the article, kept for the record |
+| `reference/` | Frame scores of the first version, used to identify each clip by its content |
+
+## Reproducing the tables and figures
 
 ```
 pip install -r requirements.txt
+python analysis/table3_rating.py
 ```
 
-The experiments were run with PyTorch 2.10 (CUDA 12.8) on a single NVIDIA RTX 5060 (8 GB). The VideoMAE backbone (`MCG-NJU/videomae-base`) is downloaded automatically by `transformers`.
+| In the article | Script |
+|---|---|
+| Table 3, Section V-A | `analysis/table3_rating.py` |
+| Fig. 3, Section V-B (shares, duration) | `analysis/fig3_joint_evidence.py` |
+| Section V-B (logistic models) | `analysis/proximity_motion_duration_models.py` |
+| Table 4, Section V-C | `analysis/table4_sensitivity.py`; upper part of the table: `results/03_descriptor_screening.json` |
+| Tables 5 to 7, Section VI-C | `analysis/tables5_6_7_networks.py`; paired tests: `results/05_rwf_comparisons.csv`, `results/round2/*_comparisons.csv` |
+| Table 8, Fig. 4, Section VI-D | `analysis/table8_fig4_check.py` |
+| Fig. 1 | `analysis/fig1_architecture.py` |
+| Figs. 2 and 5 | `analysis/fig2_fig5_examples.py` (needs the RWF-2000 clips, see below) |
+| Processing times, Section VII-D | `results/07_cost.json`, `experiments/s7_cost.py` |
 
-## Data
+## Repeating the experiments
 
-Both datasets are public and are not redistributed here.
-
-* **SC-Fight-300**: Surveillance Camera Fight Dataset (Akti et al., IPTA 2019), 150 fight and 150 non-fight clips.
-* **RWF-2000**: Cheng et al., ICPR 2020. The official `train`/`val` partition is used as training and test set.
-
-Expected layout (relative to the repository root):
+The datasets are public and are not redistributed here: RWF-2000 (Cheng et al., ICPR 2020) and the Surveillance Camera Fight Dataset (Akti et al., IPTA 2019). Expected layout:
 
 ```
-data/
-  SC-Fight-300/fight/*.mp4
-  SC-Fight-300/noFight/*.mp4
-  RWF-2000/train/Fight/*.avi
-  RWF-2000/train/NonFight/*.avi
-  RWF-2000/val/Fight/*.avi
-  RWF-2000/val/NonFight/*.avi
+data/RWF-2000/train/Fight/*.avi        data/RWF-2000/val/Fight/*.avi
+data/RWF-2000/train/NonFight/*.avi     data/RWF-2000/val/NonFight/*.avi
+data/SC-Fight-300/fight/*.mp4          data/SC-Fight-300/noFight/*.mp4
 ```
 
-## Reproducing the reported results
+The environment variable `EXP_DATA` names another data folder, and `EXP_ROOT` another output folder (default `work/`).
 
-All commands are run from the repository root.
+```
+python experiments/run_all.py     # features, Protocol A, SC-Fight-300, statistics
+python experiments/r2_run.py      # Protocols B and C, statistics
+```
 
-| Result in the article | Command | Output folder |
-|---|---|---|
-| Table 3 (configuration 5), Table 4 | `python train_scfight_ma_tcl.py` | `fight_model_ma_tcl_final/` |
-| Table 5, Fig. 5, Fig. 6 | `python train_rwf2000_official.py` | `rwf2000_official_split_results/` |
-| Table 6 (TCL input set to zero) | `python train_rwf2000_official_noTCL.py` | `rwf2000_official_split_results_noTCL/` |
-| Figs. 4, 7, 8; paired test of Table 6 | `python make_figures_from_videos.py` (after the three runs above) | `revision_figures/` |
-| Fig. 9 | `python make_fig9_temporal_profiles.py revision_figures/tcl_features_scfight.csv revision_figures/tcl_features_rwf.csv <out_dir>` | `<out_dir>` |
-| Figs. 6 and 10 | `python make_figures_from_logs.py rwf2000_official_split_results/training_history.json rwf2000_official_split_results/bootstrap_results.json rwf2000_official_split_results_noTCL/bootstrap_results.json <out_dir>` | `<out_dir>` |
-| Table 3 (configurations 1-4) | scripts in `development/` (configuration 3 must be run before configuration 4) | see each script |
+Both scripts continue where they stopped when they are started again. The networks were trained on one NVIDIA RTX 5060 with 8 GB of memory. `experiments/r2_check_original.py` tests the checkpoints of the first version, which are not included because of their size; its result is `results/round2/A_original_models.json`. Trained weights are not included.
 
-Notes:
+## Change to the first version
 
-* SC-Fight-300 uses a stratified 80/20 split with seed 42 (240 training / 60 validation clips).
-* RWF-2000 results are reported for the final training epoch. Early stopping monitors macro-F1 on the official test partition because the benchmark defines no separate validation set.
-* Confidence intervals are percentile bootstrap intervals (1,000 resamples) over the held-out predictions of the final-epoch model.
-* The RWF-2000 training scripts save their full state after every epoch and resume automatically if restarted. `train_rwf2000_official_noTCL.py` caches the pre-processed frames on disk (about 10 GB) to shorten training; this does not change the inputs seen by the model.
+In the first version, the projection of the TCL key in the attention module was created with new random values at every forward pass and was not trained. It had no effect on the results, because with one token per stream every attention weight equals one. The network in `experiments/r2_train.py` uses eight temporal segments and a trained key encoder.
 
-## Logs of the reported runs
+## Licenses of third-party software
 
-`results/` contains the training histories, bootstrap intervals, and split information of the runs reported in the article, and `results/revision_figures/` contains the per-clip TCL features, the per-clip predictions of the reported models, and the consistency checks written by `make_figures_from_videos.py`. For example, the final-epoch test accuracy on RWF-2000 is 89.50% for MA-TCL and 88.25% with the TCL input set to zero.
-
-## Citation
-
-If you use this code, please cite the article above.
+People are detected with Ultralytics YOLO11x-pose, which is released under AGPL-3.0. Its weights are downloaded on first use and are not part of this repository.

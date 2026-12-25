@@ -1,0 +1,68 @@
+{
+ "MA-TCL, best epoch": {
+  "epoch": 11,
+  "largest_change_in_frozen_weights": 0.0,
+  "accuracy": 0.9025,
+  "FP": 12,
+  "FN": 27,
+  "risk_gate_min": 0.5284254550933838,
+  "risk_gate_max": 0.5309228301048279,
+  "margin_sd_between_clips": 1.9781017303466797,
+  "mean_margin_shift_when_shuffled": 0.0002756039617815986,
+  "decisions_changed_when_shuffled": {
+   "mean": 0.0,
+   "max": 0
+  },
+  "FP_when_shuffled": {
+   "mean": 12.0,
+   "min": 12,
+   "max": 12
+  },
+  "decisions_changed_when_zeroed": 0,
+  "FP_when_zeroed": 12
+ },
+ "MA-TCL, last epoch (reported in the paper)": {
+  "epoch": 21,
+  "largest_change_in_frozen_weights": 0.0,
+  "accuracy": 0.895,
+  "FP": 5,
+  "FN": 37,
+  "risk_gate_min": 0.5356215238571167,
+  "risk_gate_max": 0.5394255518913269,
+  "margin_sd_between_clips": 1.8949720859527588,
+  "mean_margin_shift_when_shuffled": 0.00012857895024353638,
+  "decisions_changed_when_shuffled": {
+   "mean": 0.0,
+   "max": 0
+  },
+  "FP_when_shuffled": {
+   "mean": 5.0,
+   "min": 5,
+   "max": 5
+  },
+  "decisions_changed_when_zeroed": 0,
+  "FP_when_zeroed": 5
+ },
+ "no-TCL control, last epoch (reported in the paper)": {
+  "epoch": 14,
+  "largest_change_in_frozen_weights": 0.0,
+  "accuracy": 0.8825,
+  "FP": 11,
+  "FN": 36,
+  "risk_gate_min": 0.5444136261940002,
+  "risk_gate_max": 0.5444136261940002,
+  "margin_sd_between_clips": 1.8362114429473877,
+  "mean_margin_shift_when_shuffled": 0.0007559267967008055,
+  "decisions_changed_when_shuffled": {
+   "mean": 0.0,
+   "max": 0
+  },
+  "FP_when_shuffled": {
+   "mean": 11.0,
+   "min": 11,
+   "max": 11
+  },
+  "decisions_changed_when_zeroed": 0,
+  "FP_when_zeroed": 11
+ }
+}

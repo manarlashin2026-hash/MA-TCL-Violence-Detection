@@ -1,11 +1,12 @@
-torch>=2.7          # experiments used 2.10 (CUDA 12.8)
-transformers
-peft                # development configurations 1-2 only
-opencv-python
+# analysis
 numpy
-scikit-learn
 scipy
-matplotlib
-seaborn
-tqdm
+scikit-learn
 pandas
+matplotlib
+opencv-python
+pillow
+# experiments (versions used: torch 2.10 with CUDA 12.8, transformers 4.57.3, ultralytics 8.3.223, scikit-learn 1.7.2)
+torch>=2.7
+transformers
+ultralytics

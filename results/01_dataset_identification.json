@@ -1,0 +1,15 @@
+{
+ "rwf_files_found": 1985,
+ "rwf_clips_identified": 1994,
+ "sc_clips": 300,
+ "largest_score_difference_rwf": 5.238107265159719e-07,
+ "largest_proximity_difference_sc": 5.237999471940924e-07,
+ "unmatched": [],
+ "unreadable": [],
+ "per_split": {
+  "train/0": 800,
+  "train/1": 794,
+  "val/0": 200,
+  "val/1": 200
+ }
+}

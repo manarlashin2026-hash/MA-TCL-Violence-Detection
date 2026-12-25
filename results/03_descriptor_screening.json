@@ -1,0 +1,164 @@
+{
+ "split": {
+  "train": 1379,
+  "val": 208,
+  "test": 400,
+  "train_violent": 689,
+  "val_violent": 105,
+  "test_violent": 200,
+  "training_clips_removed_as_exact_copies_of_test_clips": [
+   "data/RWF-2000/train/NonFight/EBwt3Thb_0.avi",
+   "data/RWF-2000/train/NonFight/QCgEbCBH_0.avi",
+   "data/RWF-2000/train/NonFight/XQR0CvyY_1.avi",
+   "data/RWF-2000/train/NonFight/aGfwZ3E4_0.avi",
+   "data/RWF-2000/train/NonFight/ndNHBJbS_0.avi",
+   "data/RWF-2000/train/NonFight/uz4dXoN5_0.avi",
+   "data/RWF-2000/train/NonFight/wKMXI2vp_0.avi"
+  ],
+  "exact_duplicate_pairs": 42,
+  "near_duplicate_pairs": 494,
+  "near_duplicate_threshold": 6.0,
+  "largest_group": 26,
+  "test_clips_with_a_near_duplicate_in_training": 2,
+  "sc_clips_resembling_rwf_training": 17
+ },
+ "chosen": {
+  "proximity": "kpt",
+  "motion": "local",
+  "tau_contact": 0.6,
+  "tau_motion": 0.0868533020691081,
+  "speed_saturation_body_heights_per_s": 0.9615475654602048
+ },
+ "screening": {
+  "none+global (motion only)": {
+   "cv_auc": 0.755615153236154,
+   "gain_over_motion": 0.0,
+   "gain_ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "paper proximity+global": {
+   "cv_auc": 0.7779264214046823,
+   "gain_over_motion": 0.022311268168528242,
+   "gain_ci95": [
+    0.0007259152399318543,
+    0.04747842096826074
+   ],
+   "auc_added_to_motion": 0.7769378010559307,
+   "added_gain": 0.021322647819776663,
+   "added_gain_ci95": [
+    3.369805481097125e-05,
+    0.04515515061635391
+   ]
+  },
+  "box+global": {
+   "cv_auc": 0.8122210302686103,
+   "gain_over_motion": 0.05660587703245623,
+   "gain_ci95": [
+    0.033865278927638374,
+    0.08188081876449937
+   ],
+   "auc_added_to_motion": 0.8117035821711786,
+   "added_gain": 0.056088428935024526,
+   "added_gain_ci95": [
+    0.03381247331698713,
+    0.08021762200454773
+   ]
+  },
+  "box+local": {
+   "cv_auc": 0.8265213184409247,
+   "gain_over_motion": 0.07090616520477067,
+   "gain_ci95": [
+    0.04062490096988413,
+    0.10153426106702258
+   ],
+   "auc_added_to_motion": 0.8347805052481017,
+   "added_gain": 0.07916535201194763,
+   "added_gain_ci95": [
+    0.05492355757599983,
+    0.10539454944012723
+   ]
+  },
+  "kpt+global": {
+   "cv_auc": 0.8137060642392882,
+   "gain_over_motion": 0.05809091100313413,
+   "gain_ci95": [
+    0.03538781182679413,
+    0.08479003559380041
+   ],
+   "auc_added_to_motion": 0.8135588229107508,
+   "added_gain": 0.05794366967459674,
+   "added_gain_ci95": [
+    0.03456346432526245,
+    0.08303910293165068
+   ]
+  },
+  "kpt+local": {
+   "cv_auc": 0.8276761111461686,
+   "gain_over_motion": 0.07206095791001454,
+   "gain_ci95": [
+    0.04137420516785943,
+    0.10387011230978511
+   ],
+   "auc_added_to_motion": 0.8363349529879472,
+   "added_gain": 0.08071979975179322,
+   "added_gain_ci95": [
+    0.05545652030880786,
+    0.10713956420158362
+   ]
+  },
+  "hold+global": {
+   "cv_auc": 0.8043246881639007,
+   "gain_over_motion": 0.048709534927746656,
+   "gain_ci95": [
+    0.02766629511314514,
+    0.0736711772146194
+   ],
+   "auc_added_to_motion": 0.802109757893187,
+   "added_gain": 0.04649460465703292,
+   "added_gain_ci95": [
+    0.0262416852647944,
+    0.0695184452919522
+   ]
+  },
+  "hold+local": {
+   "cv_auc": 0.82064849287983,
+   "gain_over_motion": 0.06503333964367597,
+   "gain_ci95": [
+    0.03623017193889009,
+    0.09464556003326494
+   ],
+   "auc_added_to_motion": 0.8264445426053302,
+   "added_gain": 0.07082938936917615,
+   "added_gain_ci95": [
+    0.04702745095846861,
+    0.09517379354307798
+   ]
+  }
+ },
+ "single_feature_auc_train": {
+  "paper risk score": 0.665567615321512,
+  "motion count (no proximity)": 0.6769041458951222,
+  "mean motion": 0.7660692875623146,
+  "paper mean proximity": 0.32746892156244084,
+  "contact (box) mean": 0.6713689236658884,
+  "contact (key points) mean": 0.6824057129635472,
+  "contact (held) mean": 0.6894512105340653,
+  "contact risk score, held+local": 0.765764287667487,
+  "contact risk score, box+local": 0.7419522096716519,
+  "contact risk score, box+global": 0.6809595927725542,
+  "contact risk score, key points+local": 0.7415199512000168,
+  "local speed, any contact": 0.7812204202688205
+ },
+ "detector": {
+  "frames_with_two_or_more_people_violent": 0.6318940493468795,
+  "frames_with_two_or_more_people_nonviolent": 0.42436594202898553,
+  "frames_in_contact_violent": 0.530478955007257,
+  "frames_in_contact_nonviolent": 0.3220108695652174
+ },
+ "agreement_of_risk_score_with_motion_count": {
+  "paper": 0.9804758824151931,
+  "contact": 0.7703219593911137
+ }
+}
